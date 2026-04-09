@@ -1,20 +1,24 @@
-image: node:24.11.0-slim
+name: CI Pipeline
 
-incluede:
-  - .github-ci-build.yml
+on:
+  push:
+    branches: [main]
 
-stages:
-  - build
-  - test
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-build:
-  stage: build
-  script:
-    - npm install
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-test:
-  stage: test
-  script:
-    - npm test
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
 
+      - name: Install dependencies
+        run: npm install
 
+      - name: Run tests
+        run: npm test
