@@ -1,0 +1,20 @@
+image: node:24.11.0-slim
+
+incluede:
+  - .github-ci-build.yml
+
+stages:
+  - build
+  - test
+
+build:
+  stage: build
+  script:
+    - npm install
+
+test:
+  stage: test
+  script:
+    - npm test
+
+
